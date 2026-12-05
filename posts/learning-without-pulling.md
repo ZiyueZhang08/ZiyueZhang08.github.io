@@ -1,7 +1,7 @@
 ---
 title: Learning Without Pulling: How Auxiliary Information Changes Sequential Decision-Making
 date: 2026-11-22
-tags: [Paper Notes]
+tags: [Paper Notes, Reinforcement Learning]
 summary: Reading notes on adaptive sequential experiments with unknown information arrival processes, plus my own thoughts on information coverage versus information volume.
 ---
 

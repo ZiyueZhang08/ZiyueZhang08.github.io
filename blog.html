@@ -19,12 +19,14 @@
   <ul class="interests"><li>Machine Learning</li><li>Operations Research for AI</li><li>AI Agents</li></ul>
 </aside>
 <main>
-<h2>Blog</h2><div class="filters"><button class="tag on" data-tag="">All</button><button class="tag" data-tag="Paper Notes">Paper Notes</button></div><ul class="bloglist"><li data-tags="Paper Notes"><span class="date">2026-11-22</span><div><a class="ptitle" href="post-learning-without-pulling.html">Learning Without Pulling: How Auxiliary Information Changes Sequential Decision-Making</a><div class="authors">Reading notes on adaptive sequential experiments with unknown information arrival processes, plus my own thoughts on information coverage versus information volume.</div><div class="tags"><span class="tag sm">Paper Notes</span></div></div></li></ul><script>
-const chips=[...document.querySelectorAll('button.tag')],items=[...document.querySelectorAll('.bloglist li')];
-function show(t){chips.forEach(c=>c.classList.toggle('on',c.dataset.tag===t));
-items.forEach(li=>li.style.display=(!t||li.dataset.tags.split('|').includes(t))?'':'none');}
-chips.forEach(c=>c.onclick=()=>{location.hash=c.dataset.tag;show(c.dataset.tag)});
-show(decodeURIComponent(location.hash.slice(1)));
+<h2>Blog</h2><div class="filters"><div class="filters"><span class="flabel">Type</span><button class="tag on" data-tag="">All</button><button class="tag" data-tag="Paper Notes">Paper Notes</button></div><div class="filters"><span class="flabel">Subject</span><button class="tag on" data-tag="">All</button><button class="tag" data-tag="Reinforcement Learning">Reinforcement Learning</button><button class="tag" data-tag="Stochastic Processes">Stochastic Processes</button><button class="tag" data-tag="Optimization">Optimization</button><button class="tag" data-tag="AI Agents">AI Agents</button></div></div><ul class="bloglist"><li data-tags="Paper Notes|Reinforcement Learning"><span class="date">2026-11-22</span><div><a class="ptitle" href="post-learning-without-pulling.html">Learning Without Pulling: How Auxiliary Information Changes Sequential Decision-Making</a><div class="authors">Reading notes on adaptive sequential experiments with unknown information arrival processes, plus my own thoughts on information coverage versus information volume.</div><div class="tags"><span class="tag sm">Paper Notes</span><span class="tag sm">Reinforcement Learning</span></div></div></li></ul><p class="empty todo" hidden>No posts in this category yet.</p><script>
+const rows=[...document.querySelectorAll('.filters')],items=[...document.querySelectorAll('.bloglist li')],picked=rows.map(()=>'');
+function render(){rows.forEach((r,i)=>r.querySelectorAll('button').forEach(c=>c.classList.toggle('on',c.dataset.tag===picked[i])));
+let n=0;items.forEach(li=>{const ok=picked.every(t=>!t||li.dataset.tags.split('|').includes(t));li.style.display=ok?'':'none';if(ok)n++});
+document.querySelector('.empty').hidden=n>0;}
+rows.forEach((r,i)=>r.querySelectorAll('button').forEach(c=>c.onclick=()=>{picked[i]=c.dataset.tag;render()}));
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));rows.forEach((r,i)=>{picked[i]=[...r.querySelectorAll('button')].some(c=>c.dataset.tag===h)?h:''});render()}
+window.onhashchange=fromHash;fromHash();
 </script>
 </main>
 </div>
